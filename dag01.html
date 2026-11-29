@@ -1,93 +1,52 @@
-CTYPE html>
+<!DOCTYPE html>
 <html lang="sv">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Nordpolens detektivbyrå</title>
-    <style>
-        body {
-            background: #142b25;
-            color: #f5e6c8;
-            font-family: Georgia, serif;
-            max-width: 600px;
-            margin: 40px auto;
-            padding: 20px;
-            line-height: 1.6;
-        }
-        h1 {
-            color: #e6c478;
-        }
-        button {
-            background: #e6c478;
-            color: #142b25;
-            border: none;
-            padding: 15px;
-            font-size: 18px;
-            border-radius: 8px;
-            width: 100%;
-            cursor: pointer;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brottsrapport 001 – Nordpolen</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-    <small>NORDPOLENS HEMLIGA DETEKTIVBYRÅ</small>
-
-    <h1>Brottsrapport 001</h1>
-    <p>1 december 2026</p>
-
-    <hr>
-
-    <h2>Katastrof!</h2>
-
-    <p>
-        Kära barn!
-    </p>
-
-    <p>
-        Er julkalender har blivit plundrad!
-        Samtliga 24 luckor är tomma.
-    </p>
-
-    <p>
-        Jag har med hjälp av julmagi placerat
-        hemliga QR-koder i kalendern för att
-        kunna kommunicera med er.
-    </p>
-
-    <p>
-        Min trogna assistent Nissen hjälper mig
-        med utredningen. Men vi behöver två
-        skickliga detektiver på plats.
-    </p>
-
-    <p>
-        Kan vi räkna med er?
-    </p>
-
-    <p>
-        / Tomten, kriminalkommissarie
-    </p>
-
-    <button onclick="acceptMission()">
-        Acceptera uppdraget
-    </button>
-
-    <div id="response" hidden>
-        <h2>Uppdrag accepterat!</h2>
-        <p>
-            Ni är nu officiella juldetektiver.
-            Invänta nästa hemliga meddelande imorgon.
-        </p>
-    </div>
-
-    <script>
-        function acceptMission() {
-            document.getElementById("response").hidden = false;
-            document.querySelector("button").hidden = true;
-        }
-    </script>
-
+<header>
+<div class="decoration" aria-hidden="true">❄ ✦ ❄</div>
+<small>ETABLERAD 1824 · NORDPOLEN</small>
+<h1>Nordpolens hemliga detektivbyrå</h1>
+</header>
+<main>
+<article class="report">
+<small>1 DECEMBER 2026</small><br>
+<span class="stamp">HEMLIGSTÄMPLAT</span>
+<h1>Brottsrapport 001</h1>
+<h2>Katastrof på Nordpolen!</h2>
+<p>Kära barn!</p>
+<p>Min trogna assistent Nissen har just meddelat mig att er julkalender har blivit plundrad. Samtliga 24 luckor är tomma!</p>
+<p>Med hjälp av julmagi har jag trollat in hemliga QR-koder i luckorna. Genom dem kan jag skicka rapporter till er.</p>
+<p>Jag behöver två skickliga detektiver på plats. Kan jag räkna med er?</p>
+<p class="signature">Tomten<br>Kriminalkommissarie vid Nordpolen</p>
+<div aria-hidden="true" style="margin-left:auto;width:65px;height:65px;border-radius:50%;background:#a33030;color:#e9d3a0;display:grid;place-items:center;border:5px double #d18a72;font-size:30px;box-shadow:2px 3px 5px #0004">✦</div>
+</article>
+<aside class="elf"><strong>🧝 Kommentar från Nissen</strong><p>Fruktansvärt, chefen! Fullständigt obegripligt. Jag lovar att hjälpa till med precis ALLT.</p></aside>
+<button id="accept" type="button">Acceptera det hemliga uppdraget</button>
+<section class="report" id="response" hidden aria-live="polite"><h2>Uppdrag accepterat!</h2><p>Ni är nu officiella juldetektiver. Håll uppdraget hemligt och invänta morgondagens rapport!</p></section>
+</main>
+<footer>✦ Skyddad med äkta julmagi ✦</footer>
+<script>
+document.getElementById('accept').addEventListener('click', function () {
+ document.getElementById('response').hidden = false;
+ this.hidden = true;
+});
+for (let i = 0; i < 28; i++) {
+ const flake = document.createElement('span');
+ flake.className = 'snowflake';
+ flake.setAttribute('aria-hidden', 'true');
+ flake.textContent = '❄';
+ flake.style.left = Math.random() * 100 + 'vw';
+ flake.style.fontSize = (8 + Math.random() * 12) + 'px';
+ flake.style.opacity = 0.3 + Math.random() * 0.6;
+ flake.style.animationDuration = (8 + Math.random() * 12) + 's';
+ flake.style.animationDelay = -Math.random() * 20 + 's';
+ document.body.appendChild(flake);
+}
+</script>
 </body>
 </html>
-
