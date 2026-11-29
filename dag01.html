@@ -1,0 +1,93 @@
+CTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nordpolens detektivbyrå</title>
+    <style>
+        body {
+            background: #142b25;
+            color: #f5e6c8;
+            font-family: Georgia, serif;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #e6c478;
+        }
+        button {
+            background: #e6c478;
+            color: #142b25;
+            border: none;
+            padding: 15px;
+            font-size: 18px;
+            border-radius: 8px;
+            width: 100%;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <small>NORDPOLENS HEMLIGA DETEKTIVBYRÅ</small>
+
+    <h1>Brottsrapport 001</h1>
+    <p>1 december 2026</p>
+
+    <hr>
+
+    <h2>Katastrof!</h2>
+
+    <p>
+        Kära barn!
+    </p>
+
+    <p>
+        Er julkalender har blivit plundrad!
+        Samtliga 24 luckor är tomma.
+    </p>
+
+    <p>
+        Jag har med hjälp av julmagi placerat
+        hemliga QR-koder i kalendern för att
+        kunna kommunicera med er.
+    </p>
+
+    <p>
+        Min trogna assistent Nissen hjälper mig
+        med utredningen. Men vi behöver två
+        skickliga detektiver på plats.
+    </p>
+
+    <p>
+        Kan vi räkna med er?
+    </p>
+
+    <p>
+        / Tomten, kriminalkommissarie
+    </p>
+
+    <button onclick="acceptMission()">
+        Acceptera uppdraget
+    </button>
+
+    <div id="response" hidden>
+        <h2>Uppdrag accepterat!</h2>
+        <p>
+            Ni är nu officiella juldetektiver.
+            Invänta nästa hemliga meddelande imorgon.
+        </p>
+    </div>
+
+    <script>
+        function acceptMission() {
+            document.getElementById("response").hidden = false;
+            document.querySelector("button").hidden = true;
+        }
+    </script>
+
+</body>
+</html>
+
