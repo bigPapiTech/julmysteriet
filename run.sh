@@ -1,1 +1,2 @@
-firefox /home/thim/Downloads/julmysteriet/dag01.html
+#!/bin/sh
+firefox "/home/thim/Downloads/julmysteriet/dag$1.html"
