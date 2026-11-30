@@ -2,26 +2,34 @@
 <html lang="sv">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brottsrapport 003 – Operation brottsplats</title><link rel="stylesheet" href="style.css">
+<title>Brottsrapport 003 – Operation förhör</title><link rel="stylesheet" href="style.css">
 <style>[hidden]{display:none!important}.tasks{list-style:none;padding:0}.tasks label{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #aa956855}.tasks input{width:23px;height:23px;accent-color:#28543a;flex-shrink:0}.error{background:#542727;color:#fff0dc;border:2px solid #c87b67;border-radius:8px;padding:18px;margin-top:16px}.error h2{color:#ffb5a4;margin-top:0}.error code{font-size:1rem}</style>
 </head>
 <body>
 <header><div class="decoration" aria-hidden="true">❄ ✦ ❄</div><small>ETABLERAD 1824 · NORDPOLEN</small><h1>Nordpolens hemliga detektivbyrå</h1></header>
 <main>
-<article class="report"><small>3 DECEMBER 2026</small><br><span class="stamp">HEMLIGSTÄMPLAT</span><h1>Brottsrapport 003</h1><h2>Operation brottsplats</h2>
+<article class="report"><small>3 DECEMBER 2026</small><br><span class="stamp">HEMLIGSTÄMPLAT</span><h1>Brottsrapport 003</h1><h2>Operation förhör</h2>
 <p>Kära detektiver!</p>
-<p>Jag har ägnat hela natten åt att läsa en bok om kriminalteknik. Jag har hunnit till sidan fyra och betraktar mig numera som expert.</p>
-<p>Det är dags att undersöka brottsplatsen!</p>
-<p>Enligt den kriminaltekniska handboken lämnar alla brottslingar spår efter sig. Utom spöken. Men vi utreder inte spöken just nu.</p>
-<p>Undersök kalendern noggrant. Titta bakom, under och inuti den.</p>
-<p><strong>Viktigt: Ät inte upp eventuella bevis.</strong></p>
-<p>Det misstaget gjorde jag under utredningen av den försvunna julskinkan 1997.</p>
-<p class="signature">Tomten<br>Kriminalkommissarie och självutnämnd kriminaltekniker</p></article>
-<aside class="elf"><strong>🧝 Kommentar från Nissen</strong><p>Jag rekommenderar att ni framför allt letar efter renhår och pepparkakssmulor.</p><p>Andra fynd är förmodligen helt ointressanta.</p></aside>
-<section class="report"><h2>Dagens detektivuppdrag</h2><ul class="tasks"><li><label><input type="checkbox">Undersök kalenderns luckor.</label></li><li><label><input type="checkbox">Undersök området bakom och under kalendern.</label></li><li><label><input type="checkbox">Samla ihop misstänkta fynd.</label></li></ul></section>
-<section class="report"><h2>Direktkontakt med tomten</h2><p>När ni är färdiga vill jag att ni kontaktar mig omedelbart. Jag väntar vid kommunikationscentralen!</p><button id="contact" type="button">📡 Kontakta tomten</button><div id="error" class="error" role="alert" hidden><h2>⚠ ANSLUTNING MISSLYCKADES</h2><p><code>ERROR 024</code><br>Kommunikationsnyckel saknas.<br>Anslutning till Nordpolen nekad.</p><hr><p>Systemansvarig: Nissen</p><p>Felrapport har skickats till systemansvarig.</p></div></section>
+<p>Imorgon ska jag förhöra Rudolf. Jag har läst fyra sidor i en bok om kriminalteknik och betraktar mig numera som expert.</p>
+<p>Jag har redan förberett min viktigaste fråga: ”Är du skyldig?” Om han svarar nej tänker jag fråga lite högre.</p>
+<p>Men jag tänkte att ni kanske har några kompletterande frågor. Skicka dem till mig via vår sprillans nya kommunikationscentral!</p>
+<p class="signature">Tomten<br>Kriminalkommissarie och förhörsexpert (enligt sig själv)</p></article>
+<aside class="elf"><strong>🧝 Kommentar från Nissen</strong><p>Glöm inte att jag redan har förhört mig själv. Jag var mycket samarbetsvillig och höll med om allt jag sa.</p></aside>
+<section class="report"><h2>📋 Förbered morgondagens förhör</h2><p>Vilka frågor och påminnelser vill ni skicka till tomten? Kryssa i en eller flera.</p><ul class="tasks">
+<li><label><input type="checkbox">Varför fanns det en morot vid kalendern?</label></li>
+<li><label><input type="checkbox">Har Rudolf sett någon med gröna kläder?</label></li>
+<li><label><input type="checkbox">Såg Rudolf någonsin kalendern full?</label></li>
+<li><label><input type="checkbox">Tomten, glöm inte att även förhöra Nissen!</label></li>
+<li><label><input type="checkbox">Tomten, försök att lyssna på svaren den här gången.</label></li>
+<li><label><input type="checkbox">Ta med en morot till förhöret. Rudolf kanske blir mer pratglad.</label></li></ul>
+<button id="contact" type="button" disabled>📡 Skicka till tomten</button><div id="error" class="error" role="alert" hidden><h2>⚠ ANSLUTNING MISSLYCKADES</h2><p><code>ERROR 024</code><br>Kommunikationsnyckel saknas.<br>Inga meddelanden har skickats.</p><p id="joke"></p><hr><p>Systemansvarig: Nissen</p><p>Felrapport har skickats till systemansvarig. Han har lovat att titta på den så fort han hittat sina glasögon. De sitter på hans huvud.</p><p>Invänta morgondagens rapport.</p></div></section>
 </main><footer>✦ Skyddad med äkta julmagi ✦</footer>
 <script>
-document.getElementById('contact').addEventListener('click',()=>{document.getElementById('error').hidden=false;});
+const boxes=[...document.querySelectorAll('.tasks input')];
+const contact=document.getElementById('contact');
+boxes.forEach(b=>b.addEventListener('change',()=>{contact.disabled=!boxes.some(x=>x.checked);}));
+const jokes=['Nätverket fungerar utmärkt, förutom när det används.','Servern har gått på julledighet. Den återkommer när den känner sig utvilad.','Anslutningen nekades av en administratör med mycket goda avsikter.','Ett oväntat fel har inträffat. Nissen hade dock förväntat sig det.'];
+let attempt=0;
+contact.addEventListener('click',()=>{document.getElementById('joke').textContent=jokes[attempt++%jokes.length];document.getElementById('error').hidden=false;contact.textContent='🔄 Försök igen';});
 for(let i=0;i<28;i++){const f=document.createElement('span');f.className='snowflake';f.setAttribute('aria-hidden','true');f.textContent='❄';f.style.left=Math.random()*100+'vw';f.style.fontSize=(8+Math.random()*12)+'px';f.style.opacity=.3+Math.random()*.6;f.style.animationDuration=(8+Math.random()*12)+'s';f.style.animationDelay=-Math.random()*20+'s';document.body.appendChild(f);}
 </script></body></html>
