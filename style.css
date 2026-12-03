@@ -77,3 +77,12 @@ img { max-width: 100%; border-radius: 5px; }
 @media (prefers-reduced-motion: reduce) {
     .snowflake { display: none; }
 }
+.report input {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.2rem;
+    margin: 10px 0;
+    border: 1px solid #a58b54;
+    border-radius: 6px;
+    text-align: center;
+}
